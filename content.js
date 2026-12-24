@@ -1,4 +1,4 @@
-let isMeowed = false;
+// This file runs again on every click, so the state between two clicks is kept on globalThis
 
 function replaceText(element) {
   // Add check to skip certain elements to avoid DOM chaos
@@ -26,7 +26,7 @@ function replaceText(element) {
       if (!node.originalText) {
         node.originalText = node.textContent;
       }
-      node.textContent = !isMeowed
+      node.textContent = !globalThis.isMeowed
         ? node.textContent.replace(/\b(\w+)\b/g, (match) =>
             match === match.toLowerCase() ? "meow" : "Meow"
           )
@@ -37,9 +37,5 @@ function replaceText(element) {
   });
 }
 
-chrome.runtime.onMessage.addListener((request) => {
-  if (request.text === "toggle") {
-    replaceText(document.body);
-    isMeowed = !isMeowed;
-  }
-});
+replaceText(document.body);
+globalThis.isMeowed = !globalThis.isMeowed;
