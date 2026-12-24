@@ -1,6 +1,6 @@
 # Meowify 🐱
 
-Transform the mundane human language of any webpage into the superior and universally understandable language of our feline overlords. One click, and every word turns to "meow"!
+Transform the mundane human language of a webpage into the superior and universally understandable language of our feline overlords. One click, and its words turn to "meow"!
 
 ## Why Meowify?
 
@@ -19,7 +19,7 @@ Because why not? Enhance readability, reduce stress, and finally make your websi
 
 ## Features
 
-- 🐾 **Universal Translation** - Converts all English words to "Meow". i18n watch out!
+- 🐾 **Universal Translation** - Converts words of every language to "meow", in the tab title and form hints too. Numbers stay numbers.
 - 🐾 **Simple to Use** - One-click transformation for instant purr-fection.
 - 🐾 **Feline Approved** - Rigorously tested and approved by a panel of cat experts and me between the giggles.
 
@@ -35,7 +35,13 @@ Meowify is currently available as a [chrome extension](https://chromewebstore.go
 
 ## Usage
 
-Simply click the Meowify icon in your Chrome toolbar to meowify any webpage. Click again to return to boring human muggle language.
+Simply click the Meowify icon in your Chrome toolbar to meowify a webpage. Click again to return to boring human muggle language.
+
+Some things stay human: text you type, buttons made with `<input>`, alt texts, SVG pictures, frames, web components, and text that loads after the click. Where Chrome lets no extension in (`chrome://` pages, the Chrome Web Store), the icon shows a `!`.
+
+## Tests
+
+Run `node --test` in this folder. It needs Node.js and no packages.
 
 ## Support
 
