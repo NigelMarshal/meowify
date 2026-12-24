@@ -15,7 +15,8 @@ function replaceText(element) {
       "SVG",
       "CANVAS",
       "TEXTAREA",
-    ].includes(element.tagName) ||
+      // toUpperCase: the tagName of an inline SVG is lower case
+    ].includes(element.tagName.toUpperCase()) ||
     // An open draft in a rich-text editor
     element.isContentEditable
   ) {
