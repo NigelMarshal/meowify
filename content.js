@@ -2,6 +2,10 @@
 // While the page is meowed, meowedNodes maps each changed node to its text before and after.
 
 function replaceText(element) {
+  if (element.matches("input[placeholder], textarea[placeholder]")) {
+    meowNode(element.getAttributeNode("placeholder"));
+  }
+
   // Add check to skip certain elements to avoid DOM chaos (the tagName of an inline SVG is lower case)
   if (
     [
@@ -56,5 +60,6 @@ if (globalThis.meowedNodes) {
   globalThis.meowedNodes = null;
 } else {
   globalThis.meowedNodes = new Map();
-  replaceText(document.body);
+  // The whole document and not only the body: the tab title is in the head
+  replaceText(document.documentElement);
 }
