@@ -14,7 +14,10 @@ function replaceText(element) {
       "AUDIO",
       "SVG",
       "CANVAS",
-    ].includes(element.tagName)
+      "TEXTAREA",
+    ].includes(element.tagName) ||
+    // An open draft in a rich-text editor
+    element.isContentEditable
   ) {
     return;
   }
