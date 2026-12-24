@@ -2,7 +2,7 @@
 // While the page is meowed, meowedNodes maps each changed node to its text before and after.
 
 function replaceText(element) {
-  // Add check to skip certain elements to avoid DOM chaos
+  // Add check to skip certain elements to avoid DOM chaos (the tagName of an inline SVG is lower case)
   if (
     [
       "SCRIPT",
@@ -15,7 +15,6 @@ function replaceText(element) {
       "SVG",
       "CANVAS",
       "TEXTAREA",
-      // toUpperCase: the tagName of an inline SVG is lower case
     ].includes(element.tagName.toUpperCase()) ||
     // An open draft in a rich-text editor
     element.isContentEditable
@@ -36,9 +35,7 @@ function replaceText(element) {
 
 function meowNode(node) {
   const original = node.nodeValue;
-  const meowed = original.replace(/\b(\w+)\b/g, (match) =>
-    match === match.toLowerCase() ? "meow" : "Meow"
-  );
+  const meowed = meowText(original);
   if (meowed !== original) {
     globalThis.meowedNodes.set(node, { original, meowed });
     node.nodeValue = meowed;
