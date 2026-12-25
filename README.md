@@ -39,10 +39,6 @@ Simply click the Meowify icon in your Chrome toolbar to meowify a webpage. Click
 
 Some things stay human: text you type, buttons made with `<input>`, alt texts, SVG pictures, frames, web components, and text that loads after the click. Where Chrome lets no extension in (`chrome://` pages, the Chrome Web Store), the icon shows a `!`.
 
-## Tests
-
-Run `node --test` in this folder. It needs Node.js and no packages.
-
 ## Support
 
 Found a bug? Have an issue? Want more languages (like Dog)? Submit an issue on this repository. My cats and I will think about it.
